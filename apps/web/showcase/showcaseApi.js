@@ -2,7 +2,7 @@ import seed from "virtual:showcase-seed";
 import { fixtureFor } from "../../../scripts/fixtures/theme-suite-api.mjs";
 import { fixture as services } from "../../../scripts/fixtures/data-services-catalog-sample.mjs";
 import { groups, jobs, analyses } from "../../../scripts/fixtures/report-center-sample.mjs";
-import { kb, at, knowledge, search } from "./knowledge.js";
+import { kb, at, knowledge, exampleCitation } from "./knowledge.js";
 import { conversation, availability } from "./conversations.js";
 import { rules, query, tradeSnapshot } from "./businessData.js";
 import sample from "./trade-sample.json";
@@ -135,7 +135,7 @@ const attachments = sample.documents.map((doc, i) => ({
   status: "ready",
 }));
 function operation(record, review) {
-  const hit = search(record.answer_preview)[0];
+  const hit = exampleCitation(sample.questions.find((q) => q.question === record.answer_preview));
   const stages = ["query_routing", "execution", "evidence", "analysis", "delivery"].map(
     (layer) => ({
       layer,
@@ -342,7 +342,7 @@ const reads = {
   },
   "/api/notifications/announcements/demo-welcome": announcement,
 };
-function respond(path, method, input, params) {
+function respond(path, method, input, params, ask) {
   if (path === "/api/auth/login" && method === "POST") {
     if (input.username !== username || input.password !== passphrase)
       return Response.json({ detail: "账号或口令不正确" }, { status: 401 });
@@ -355,9 +355,9 @@ function respond(path, method, input, params) {
   }
   if (sessionStorage.getItem(sessionKey) !== "1")
     return Response.json({ detail: "请先登录演示账号" }, { status: 401 });
-  const chat = conversation(path, method, input, params);
+  const chat = conversation(path, method, input, params, ask);
   if (chat !== undefined) return chat;
-  const corpus = knowledge(path, method, input);
+  const corpus = knowledge(path, method, input, ask);
   if (corpus !== undefined) return corpus;
   if (path === "/api/admin/authorization/explain" && method === "POST") {
     const known =
@@ -566,7 +566,30 @@ export function installShowcaseApi() {
         return Response.json({ detail: "无效请求" }, { status: 400 });
       }
     }
-    const result = respond(url.pathname, method, input, url.searchParams);
+    const signal = init.signal ?? req?.signal;
+    const ask = async (message) => {
+      try {
+        const response = await native(new URL("/api/chat", import.meta.env.VITE_SHOWCASE_PYTHON_ORIGIN || location.origin), {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          credentials: "omit",
+          referrerPolicy: "no-referrer",
+          signal,
+          body: JSON.stringify({ message, kb_id: kb, stream: false }),
+        });
+        if (response.ok) {
+          const data = await response.json();
+          if (typeof data.answer === "string" && typeof data.request_id === "string" && Array.isArray(data.citations))
+            return data;
+        }
+        if (response.status === 422)
+          return Response.json({ detail: "请输入 1 至 16000 个字符的问题。" }, { status: 422 });
+      } catch (error) {
+        if (signal?.aborted) throw error;
+      }
+      return Response.json({ detail: "Python 检索服务暂时不可用，请稍后重试。" }, { status: 503 });
+    };
+    const result = await respond(url.pathname, method, input, url.searchParams, ask);
     return result instanceof Response ? result : Response.json(result);
   };
 }

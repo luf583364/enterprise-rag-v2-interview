@@ -8,6 +8,7 @@ from typing import Literal
 from uuid import uuid4
 
 from fastapi import FastAPI, HTTPException, Request
+from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import StreamingResponse
 from pydantic import BaseModel, ConfigDict, Field
 
@@ -40,6 +41,12 @@ async def lifespan(app: FastAPI):
 
 
 app = FastAPI(title="知识库问答（合成演示）", lifespan=lifespan)
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["https://trade-desk-rag-lab-261210.shuker001.chatgpt.site"],
+    allow_methods=["POST"],
+    allow_headers=["Content-Type"],
+)
 
 
 @app.post("/api/chat", response_model=ChatResponse, responses={

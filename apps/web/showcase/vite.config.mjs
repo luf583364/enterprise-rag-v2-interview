@@ -23,12 +23,15 @@ const seed = {
 const sha = (file) => createHash("sha256").update(read(file)).digest("hex");
 seed.sampleHash = sha("./trade-sample.json");
 seed.tradeRuleHash = sha("./businessData.js");
+const pythonOrigin = process.env.SHOWCASE_PYTHON_ORIGIN || "";
+if (pythonOrigin && !/^https:\/\/[a-z0-9-]+\.hf\.space$/.test(pythonOrigin))
+  throw new Error("Expected a Hugging Face Space HTTPS origin");
 const policy =
-  "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'none'; frame-src 'self' blob:; worker-src 'self' blob:; base-uri 'none'; form-action 'none'";
+  `default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src ${pythonOrigin || "'self'"}; frame-src 'self' blob:; worker-src 'self' blob:; base-uri 'none'; form-action 'none'`;
 export default defineConfig(({ command }) => ({
   root: local("../"),
   envDir: false,
-  server: { host: "127.0.0.1" },
+  server: { host: "127.0.0.1", proxy: { "^/api/chat$": "http://127.0.0.1:8000" } },
   resolve: {
     alias: {
       "@/modules/console/api/mock/observability": "virtual:unused-console-fixtures",
@@ -37,6 +40,7 @@ export default defineConfig(({ command }) => ({
     },
   },
   define: {
+    "import.meta.env.VITE_SHOWCASE_PYTHON_ORIGIN": JSON.stringify(pythonOrigin),
     "import.meta.env.VITE_SHOWCASE_VISITOR": JSON.stringify("visitor"),
     "import.meta.env.VITE_SHOWCASE_PASSPHRASE": JSON.stringify("TradeDemo26"),
     "import.meta.env.VITE_SHOWCASE_BUSINESS_DAY": JSON.stringify("2025-12-22"),

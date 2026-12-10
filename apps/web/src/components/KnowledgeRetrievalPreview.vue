@@ -240,6 +240,7 @@ onBeforeUnmount(() => pending?.abort());
                 <small v-else-if="hit.source_span?.startsWith('pages:')">
                   第 {{ hit.source_span.slice(6) }} 页
                 </small>
+                <small v-else-if="hit.source_span">{{ hit.source_span }}</small>
               </div>
             </div>
             <blockquote>{{ passage(hit) }}</blockquote>

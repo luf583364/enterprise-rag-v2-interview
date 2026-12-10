@@ -32,26 +32,8 @@ const sources = sample.documents.flatMap((d) =>
     preview_text: p,
   })),
 );
-export function search(text) {
-  const normalize = (s) => s.toLowerCase().replace(/[^\p{L}\p{N}]/gu, "");
-  const q = normalize(text),
-    tokens = [
-      ...new Set(Array.from({ length: Math.max(0, q.length - 1) }, (_, i) => q.slice(i, i + 2))),
-    ];
-  const preset = sample.questions.find((row) => normalize(row.question) === q);
-  return sources
-    .map((item) => {
-      const passage = normalize(item.preview_text);
-      const score =
-        tokens.filter((t) => passage.includes(t)).length +
-        (preset && item.citation_id === preset.docId + "-" + (preset.paragraph + 1)
-          ? tokens.length
-          : 0);
-      return { ...item, score };
-    })
-    .filter((x) => x.score > 0)
-    .sort((a, b) => b.score - a.score)
-    .slice(0, 5);
+export function exampleCitation(question) {
+  return question && sources.find((item) => item.citation_id === question.docId + "-" + (question.paragraph + 1));
 }
 const index = {
   schema_version: "knowledge-retrieval-preview-index.v1",
@@ -59,17 +41,17 @@ const index = {
   index_version: 1,
   embedding_model: null,
 };
-export function knowledge(path, method, input) {
+export function knowledge(path, method, input, ask) {
   if (path === "/api/knowledge-bases/" + kb + "/retrieval-preview") {
     if (method === "GET") return index;
     if (method === "POST" && input.expected_release_id === release)
-      return {
+      return ask(input.query).then((result) => result instanceof Response ? result : ({
         index,
         schema_version: "knowledge-retrieval-preview-result.v1",
         method: "local_lexical",
-        request_id: crypto.randomUUID(),
-        hits: search(input.query),
-      };
+        request_id: result.request_id,
+        hits: result.citations,
+      }));
   }
   if (method !== "GET") return;
   if (path === "/api/admin/kb") return [{ ...space, file_count: documents.length }];
