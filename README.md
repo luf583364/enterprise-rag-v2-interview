@@ -1,6 +1,6 @@
 # 企业知识与经营分析工作台
 
-**[打开在线演示](https://trade-desk-rag-lab-261210.shuker001.chatgpt.site/login?v=51356f1a)**。访客身份已预填，点击「进入工作台」。左上角可以展开侧栏，选择「企业知识库」「销售数据库」「物流数据库」或「外贸数据库」。
+**[打开项目展示页](https://trade-desk-rag-lab-261210.shuker001.chatgpt.site/login)** · 点击「进入工作台」即可使用预填访客身份体验知识库问答、销售、物流和外贸模块。
 
 仓库提供原系统的 Vue 工作台、共享 TypeScript 类型，以及可独立运行的 Python/FastAPI 知识库问答。线上工作台和本地 Python 服务共用同一份合成知识库。面试官可以直接从 [FastAPI 提问入口](apps/api/app/main.py) 读起。
 
