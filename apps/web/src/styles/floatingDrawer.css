@@ -1,0 +1,66 @@
+/* Shared floating shell for citation details and session attachments. */
+.workspace-drawer {
+  --drawer-content-padding: 16px;
+  position: fixed;
+  top: 80px;
+  right: 24px;
+  bottom: 24px;
+  z-index: 1001;
+  width: min(520px, calc(100vw - 48px));
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  min-height: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: var(--r-panel);
+  background: var(--c-surface);
+  box-shadow: var(--elevation-prominent);
+  padding: 0;
+}
+
+.workspace-drawer-header {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 20px;
+  border-bottom: 1px solid var(--c-border);
+  background: var(--c-surface-soft);
+}
+
+.workspace-drawer-close {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 34px;
+  height: 34px;
+  cursor: pointer;
+  border: var(--border-width) solid var(--c-border);
+  border-radius: var(--r-md);
+  background: var(--c-surface-soft);
+  color: var(--c-text);
+  font-size: var(--text-chat);
+  line-height: 1;
+}
+.workspace-drawer-close:focus-visible { outline: 2px solid var(--c-brand); outline-offset: 3px; }
+
+.workspace-drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: var(--overlay-mask);
+}
+
+@media (max-height: 600px) {
+  .workspace-drawer {
+    --drawer-content-padding: 10px;
+    top: 16px;
+    bottom: 16px;
+    right: 12px;
+    width: min(520px, calc(100vw - 24px));
+    border-radius: 16px;
+  }
+  .workspace-drawer-header { padding: 14px 16px; }
+}

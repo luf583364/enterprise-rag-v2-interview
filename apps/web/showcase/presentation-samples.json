@@ -1,0 +1,780 @@
+{
+  "records": {
+    "/api/auth/me": {
+      "user_id": "theme-fixture-user",
+      "username": "ui-preview",
+      "display_name": "示例管理员",
+      "status": "ACTIVE",
+      "is_active": true,
+      "role": "admin",
+      "roles": [],
+      "must_change_password": false,
+      "email": "preview@example.test",
+      "timezone": "Asia/Shanghai",
+      "language": "zh-CN"
+    },
+    "/api/auth/me/activity": [],
+    "/api/auth/me/sessions": [],
+    "/api/admin/capabilities": [],
+    "/api/reports/tasks": {
+      "items": []
+    },
+    "/api/reports/export-jobs": {
+      "items": []
+    },
+    "/api/reports/analysis-outputs": {
+      "items": []
+    },
+    "/api/report-schedules": {
+      "items": []
+    },
+    "/api/reports/center": {
+      "items": [],
+      "page": 1,
+      "page_size": 12,
+      "total_groups": 0,
+      "total_versions": 0,
+      "integrity_failure_count": 0
+    },
+    "/api/admin/roles": {
+      "archive_enabled": true,
+      "items": [
+        {
+          "id": "synthetic-role",
+          "key": "preview",
+          "name": "示例角色",
+          "description": "界面验收示例",
+          "type": "CUSTOM",
+          "status": "DISABLED",
+          "protected": false,
+          "version": 1,
+          "capability_count": 0,
+          "member_count": 0,
+          "created_by": "synthetic",
+          "created_at": "2026-10-22T00:00:00Z",
+          "updated_at": "2026-10-22T00:00:00Z",
+          "archived_at": null,
+          "actions": {
+            "archive": {
+              "allowed": false
+            },
+            "restore": {
+              "allowed": false
+            },
+            "delete": {
+              "allowed": false
+            }
+          }
+        }
+      ]
+    },
+    "/api/admin/roles/synthetic-role": {
+      "id": "synthetic-role",
+      "key": "preview",
+      "name": "示例角色",
+      "description": "界面验收示例",
+      "type": "CUSTOM",
+      "status": "DISABLED",
+      "protected": false,
+      "version": 1,
+      "capability_count": 0,
+      "member_count": 0,
+      "created_by": "synthetic",
+      "created_at": "2026-10-22T00:00:00Z",
+      "updated_at": "2026-10-22T00:00:00Z",
+      "archived_at": null,
+      "actions": {
+        "archive": {
+          "allowed": false
+        },
+        "restore": {
+          "allowed": false
+        },
+        "delete": {
+          "allowed": false
+        }
+      }
+    },
+    "/api/admin/roles/synthetic-role/capabilities": {
+      "role": {
+        "id": "synthetic-role",
+        "key": "preview",
+        "name": "示例角色",
+        "description": "界面验收示例",
+        "type": "CUSTOM",
+        "status": "DISABLED",
+        "protected": false,
+        "version": 1,
+        "capability_count": 0,
+        "member_count": 0,
+        "created_by": "synthetic",
+        "created_at": "2026-10-22T00:00:00Z",
+        "updated_at": "2026-10-22T00:00:00Z",
+        "archived_at": null,
+        "actions": {
+          "archive": {
+            "allowed": false
+          },
+          "restore": {
+            "allowed": false
+          },
+          "delete": {
+            "allowed": false
+          }
+        }
+      },
+      "capabilities": []
+    },
+    "/api/admin/roles/synthetic-role/users": {
+      "items": [],
+      "total": 0
+    },
+    "/api/admin/entity-registry": {
+      "runtime_state": null,
+      "preview": {
+        "validation": {
+          "valid": true,
+          "blocking_issues": [],
+          "warnings": []
+        },
+        "active_release_id": null,
+        "active_release_version": null,
+        "added_entity_ids": [
+          "synthetic-entity"
+        ],
+        "changed_entity_ids": [],
+        "removed_entity_ids": []
+      }
+    },
+    "/api/admin/entity-registry/entities": [
+      {
+        "entity_id": "synthetic-entity",
+        "revision": 1,
+        "canonical_name": "界面验收示例实体",
+        "entity_type": "example",
+        "aliases": [
+          {
+            "value": "示例别名"
+          }
+        ],
+        "source_bindings": [],
+        "enabled": false,
+        "created_at": "2026-10-22T00:00:00Z",
+        "updated_at": "2026-10-22T00:00:00Z"
+      }
+    ],
+    "/api/admin/entity-registry/binding-options": [],
+    "/api/admin/entity-registry/binding-sources": [],
+    "/api/admin/entity-registry/releases": [],
+    "/api/admin/authorization/reviews": {
+      "findings": [],
+      "summary": {
+        "BLOCKER": 0,
+        "HIGH": 0,
+        "WARNING": 0,
+        "INFO": 0
+      },
+      "evaluated_revision": 1,
+      "evaluated_at": "2026-10-22T00:00:00Z"
+    },
+    "/api/admin/authorization/cutover-readiness": {
+      "status": "NOT_READY",
+      "runtime_mode": "shadow",
+      "blocker_codes": [
+        "SYNTHETIC_PREVIEW"
+      ],
+      "high_impact_count": 0,
+      "unexpected_count": 0,
+      "evaluated_revision": 1,
+      "evaluated_at": "2026-10-22T00:00:00Z"
+    },
+    "/api/admin/knowledge-bases/runtime": {
+      "generatedAt": "2026-10-22T00:00:00Z",
+      "source": "runtime_state",
+      "persistenceBackend": "synthetic",
+      "embeddingModel": "synthetic",
+      "embeddingFingerprint": "synthetic",
+      "kpis": {
+        "totalKnowledgeBases": 1,
+        "healthyKnowledgeBases": 0,
+        "indexingKnowledgeBases": 0,
+        "attentionDocuments": 1
+      },
+      "knowledgeBases": [
+        {
+          "kbId": "synthetic-kb",
+          "name": "界面验收知识库",
+          "ownerActorId": null,
+          "ownerDisplayName": null,
+          "registryCollection": "synthetic",
+          "activeCollection": "synthetic",
+          "stagingCollection": "synthetic",
+          "health": "attention",
+          "healthNote": "仅用于检查异常状态的演示数据",
+          "fileCount": 1,
+          "readyFileCount": 0,
+          "processingFileCount": 0,
+          "attentionFileCount": 1,
+          "activeChunkCount": 0,
+          "storedChunkCount": 0,
+          "uniqueChunkCount": 0,
+          "createdAt": "2026-10-22T00:00:00Z",
+          "updatedAt": "2026-10-22T00:00:00Z",
+          "documents": [
+            {
+              "jobId": "synthetic-job",
+              "fileId": "synthetic-file",
+              "filename": "界面验收示例.pdf",
+              "contentType": "application/pdf",
+              "contentHash": null,
+              "status": "failed",
+              "stage": "preview",
+              "progress": 0,
+              "enabled": false,
+              "error": "示例异常状态，未执行数据处理",
+              "createdAt": "2026-10-22T00:00:00Z",
+              "updatedAt": "2026-10-22T00:00:00Z",
+              "activeChunkCount": 0,
+              "storedChunkCount": 0,
+              "uniqueChunkCount": 0,
+              "collectionStats": [],
+              "dataState": "failed",
+              "retrievable": false
+            }
+          ],
+          "indexes": []
+        }
+      ]
+    },
+    "/api/admin/policies": {
+      "overview": {
+        "roleCount": 1,
+        "policyCount": 1,
+        "protectedDatasourceCount": 1,
+        "deniedRecentCount": 0,
+        "deniedWindowDays": 7
+      },
+      "roles": [
+        {
+          "role": "preview",
+          "label": "示例角色",
+          "userCount": 1,
+          "activeUserCount": 1,
+          "allowedQueryCount": 1,
+          "restrictedFieldCount": 1,
+          "isBuiltin": false
+        }
+      ],
+      "rowFilters": [
+        {
+          "queryId": "synthetic-query",
+          "queryType": "示例查询",
+          "datasource": "synthetic-source",
+          "column": "example_field",
+          "expression": "示例范围"
+        }
+      ],
+      "fieldPolicies": [
+        {
+          "queryId": "synthetic-query",
+          "datasource": "synthetic-source",
+          "field": "example_field",
+          "kind": "masked",
+          "roles": [
+            "preview"
+          ]
+        }
+      ],
+      "datasources": [
+        {
+          "name": "synthetic-source",
+          "dialect": "示例",
+          "hostMasked": "不可连接",
+          "status": "disabled"
+        }
+      ]
+    },
+    "/api/auth/me/access-context": {
+      "user_id": "theme-fixture-user",
+      "status": "ACTIVE",
+      "roles": [],
+      "capabilities": [],
+      "authorization_revision": 1
+    },
+    "/api/auth/me/preferences": {
+      "default_kb_id": null,
+      "page_size": 20,
+      "streaming_output": true
+    },
+    "/api/report-notifications": {
+      "items": [],
+      "unread_count": 0
+    },
+    "/api/data/query-rules": [
+      {
+        "rule_id": "sales_amount_total",
+        "source_id": "synthetic-lf",
+        "source_version": "lf-2024-2025.synthetic-v1",
+        "data_as_of": "2025-12-31T23:59:59+08:00",
+        "display_name": "销售总额",
+        "metric_id": "sales_amount_total",
+        "rule_version": "1",
+        "definition_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "enabled": true,
+        "ready": true,
+        "source_ready": true,
+        "revision": 4,
+        "can_execute": true,
+        "reason_code": "allowed"
+      },
+      {
+        "rule_id": "sales_order_count",
+        "source_id": "synthetic-lf",
+        "source_version": "lf-2024-2025.synthetic-v1",
+        "data_as_of": "2025-12-31T23:59:59+08:00",
+        "display_name": "销售订单数",
+        "metric_id": "sales_order_count",
+        "rule_version": "1",
+        "definition_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "enabled": true,
+        "ready": true,
+        "source_ready": true,
+        "revision": 4,
+        "can_execute": true,
+        "reason_code": "allowed"
+      },
+      {
+        "rule_id": "shipment_count",
+        "source_id": "synthetic-lf",
+        "source_version": "lf-2024-2025.synthetic-v1",
+        "data_as_of": "2025-12-31T23:59:59+08:00",
+        "display_name": "销售订单数",
+        "metric_id": "shipment_count",
+        "rule_version": "1",
+        "definition_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "enabled": true,
+        "ready": true,
+        "source_ready": true,
+        "revision": 4,
+        "can_execute": true,
+        "reason_code": "allowed"
+      },
+      {
+        "rule_id": "delivery_quantity_total",
+        "source_id": "synthetic-lf",
+        "source_version": "lf-2024-2025.synthetic-v1",
+        "data_as_of": "2025-12-31T23:59:59+08:00",
+        "display_name": "销售订单数",
+        "metric_id": "delivery_quantity_total",
+        "rule_version": "1",
+        "definition_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "enabled": true,
+        "ready": true,
+        "source_ready": true,
+        "revision": 4,
+        "can_execute": true,
+        "reason_code": "allowed"
+      }
+    ],
+    "/api/data/foreign-trade/snapshot": {
+      "request_id": "test",
+      "trace_id": "test",
+      "snapshot": {
+        "schema_version": "foreign-trade-snapshot.v1",
+        "source_id": "foreign_trade_local",
+        "source_file": "SYNTHETIC_DATA.json",
+        "source_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "rule_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "snapshot_id": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "generated_at": "2026-10-22T08:00:00Z",
+        "records": 12,
+        "period_start": "2026-01-03",
+        "period_end": "2026-10-15",
+        "cohorts": [
+          {
+            "id": "raw_material_candidate",
+            "label": "原料候选",
+            "records": 12,
+            "missing_date": 0,
+            "missing_buyer": 0,
+            "buyer_count": 1,
+            "repeat_buyers": 1,
+            "displayed_buyers": 1,
+            "buyers": [
+              {
+                "key": "111111111111111111111111",
+                "name": "SYNTHETIC BUYER · 示例采购方",
+                "identity_basis": "id",
+                "logistics_hint": true,
+                "records": 12,
+                "first_date": "2026-01-03",
+                "last_date": "2026-10-15",
+                "active_months": 2,
+                "supplier_count": 2,
+                "months": [
+                  {
+                    "month": "2026-01",
+                    "records": 5
+                  },
+                  {
+                    "month": "2026-10",
+                    "records": 7
+                  }
+                ],
+                "evidence": [
+                  {
+                    "record_id": "synthetic-001",
+                    "source_index": 0,
+                    "date": "2026-10-15",
+                    "supplier": "示例供应方",
+                    "product": "原料候选",
+                    "description": "SYNTHETIC RESIN",
+                    "hs_code": "390210",
+                    "bill": "TEST-001"
+                  }
+                ]
+              }
+            ],
+            "months": [
+              {
+                "month": "2026-01",
+                "records": 5
+              },
+              {
+                "month": "2026-10",
+                "records": 7
+              }
+            ],
+            "countries": []
+          },
+          {
+            "id": "finished_product_candidate",
+            "label": "制品候选",
+            "records": 0,
+            "missing_date": 0,
+            "missing_buyer": 0,
+            "buyer_count": 0,
+            "repeat_buyers": 0,
+            "displayed_buyers": 0,
+            "buyers": [],
+            "months": [],
+            "countries": []
+          },
+          {
+            "id": "review_required",
+            "label": "待复核",
+            "records": 0,
+            "missing_date": 0,
+            "missing_buyer": 0,
+            "buyer_count": 0,
+            "repeat_buyers": 0,
+            "displayed_buyers": 0,
+            "buyers": [],
+            "months": [],
+            "countries": []
+          },
+          {
+            "id": "outside_pp_default",
+            "label": "默认范围外",
+            "records": 0,
+            "missing_date": 0,
+            "missing_buyer": 0,
+            "buyer_count": 0,
+            "repeat_buyers": 0,
+            "displayed_buyers": 0,
+            "buyers": [],
+            "months": [],
+            "countries": []
+          }
+        ],
+        "limitations": [
+          "界面验收示例，未连接真实业务数据。"
+        ]
+      }
+    },
+    "/api/model-access/v1/draft": {
+      "draft_id": "icon-fixture",
+      "revision": 0,
+      "connections": [],
+      "models": [],
+      "purpose_bindings": [],
+      "validation_state": "draft",
+      "updated_at": "2026-10-22T00:00:00Z"
+    },
+    "/api/model-access/v1/state": {
+      "activation_revision": 0,
+      "disabled_connection_ids": []
+    },
+    "/api/model-access/v1/providers": [
+      {
+        "provider_key": "glm",
+        "display_name": "智谱 AI",
+        "adapter_ids": [
+          "glm"
+        ],
+        "catalog_discovery": "unsupported"
+      },
+      {
+        "provider_key": "ollama",
+        "display_name": "Ollama",
+        "adapter_ids": [
+          "ollama"
+        ],
+        "catalog_discovery": "unsupported"
+      },
+      {
+        "provider_key": "openai",
+        "display_name": "OpenAI",
+        "adapter_ids": [
+          "openai_compatible"
+        ],
+        "catalog_discovery": "unsupported"
+      },
+      {
+        "provider_key": "deepseek",
+        "display_name": "DeepSeek",
+        "adapter_ids": [
+          "openai_compatible"
+        ],
+        "catalog_discovery": "unsupported"
+      },
+      {
+        "provider_key": "qwen",
+        "display_name": "通义千问 · 百炼",
+        "adapter_ids": [
+          "openai_compatible"
+        ],
+        "catalog_discovery": "unsupported"
+      },
+      {
+        "provider_key": "doubao",
+        "display_name": "豆包 · 火山方舟",
+        "adapter_ids": [
+          "openai_compatible"
+        ],
+        "catalog_discovery": "unsupported"
+      },
+      {
+        "provider_key": "moonshot",
+        "display_name": "Kimi · Moonshot",
+        "adapter_ids": [
+          "openai_compatible"
+        ],
+        "catalog_discovery": "unsupported"
+      },
+      {
+        "provider_key": "minimax",
+        "display_name": "MiniMax",
+        "adapter_ids": [
+          "openai_compatible"
+        ],
+        "catalog_discovery": "unsupported"
+      },
+      {
+        "provider_key": "siliconflow",
+        "display_name": "硅基流动",
+        "adapter_ids": [
+          "openai_compatible"
+        ],
+        "catalog_discovery": "unsupported"
+      },
+      {
+        "provider_key": "gemini",
+        "display_name": "Google Gemini",
+        "adapter_ids": [
+          "openai_compatible"
+        ],
+        "catalog_discovery": "unsupported"
+      },
+      {
+        "provider_key": "openrouter",
+        "display_name": "OpenRouter",
+        "adapter_ids": [
+          "openai_compatible"
+        ],
+        "catalog_discovery": "unsupported"
+      },
+      {
+        "provider_key": "custom",
+        "display_name": "自定义兼容服务",
+        "adapter_ids": [
+          "openai_compatible"
+        ],
+        "catalog_discovery": "unsupported"
+      },
+      {
+        "provider_key": "jina",
+        "display_name": "Jina AI",
+        "adapter_ids": [
+          "jina_rerank"
+        ],
+        "catalog_discovery": "unsupported"
+      }
+    ],
+    "/api/model-access/v1/destinations": [],
+    "/api/model-access/v1/environment": {
+      "schema_version": "environment-models.v1",
+      "enabled": false,
+      "runtime_mode": null,
+      "models": []
+    },
+    "/api/model-access/v1/releases": {
+      "items": [],
+      "next_cursor": null
+    },
+    "/api/model-access/v1/availability": {
+      "contract_version": "model-access.v1",
+      "availability_revision": "offline-icon-review",
+      "methods": []
+    }
+  },
+  "template": {
+    "schema_version": "answer-view-model.v2",
+    "view_model_id": "synthetic-lf",
+    "revision": 1,
+    "delivery_plan_ref": {
+      "schema_version": "versioned-artifact-ref.v1",
+      "artifact_id": "synthetic-plan",
+      "artifact_schema_version": "delivery-plan.v2",
+      "revision": 1,
+      "artifact_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "request_id": "synthetic-query",
+    "trace_id": "synthetic-trace",
+    "status": "partial",
+    "locale": "zh-CN",
+    "timezone": "Asia/Shanghai",
+    "data_as_of": "2025-12-31T23:59:59+08:00",
+    "citations": [],
+    "artifacts": [],
+    "capabilities": [],
+    "reason_codes": [],
+    "created_at": "2026-10-19T12:00:00+08:00",
+    "content_hash": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+    "blocks": [
+      {
+        "binding": {
+          "claim_ids": [],
+          "data_view_ids": [],
+          "comparison_matrix_ids": [],
+          "calculation_ids": [],
+          "limitation_ids": [],
+          "evidence_ids": []
+        },
+        "citation_ids": [],
+        "visibility": "primary",
+        "block_id": "metrics",
+        "kind": "metric_grid",
+        "order": 1,
+        "label": "销售指标",
+        "items": [
+          {
+            "metric_id": "sales_amount_total",
+            "label": "metric.sales_amount_total",
+            "value": "0",
+            "unit": "CNY",
+            "value_type": "decimal",
+            "formatted_value": "0",
+            "trend": "unknown",
+            "evidence_ids": []
+          }
+        ]
+      },
+      {
+        "binding": {
+          "claim_ids": [],
+          "data_view_ids": [],
+          "comparison_matrix_ids": [],
+          "calculation_ids": [],
+          "limitation_ids": [],
+          "evidence_ids": []
+        },
+        "citation_ids": [],
+        "visibility": "primary",
+        "block_id": "table",
+        "kind": "data_table",
+        "order": 3,
+        "label": "月度销售数据",
+        "data_view_id": "synthetic-data",
+        "columns": [
+          {
+            "column_id": "month",
+            "label": "月份",
+            "value_type": "string",
+            "width_hint": "compact"
+          },
+          {
+            "column_id": "amount",
+            "label": "销售总额",
+            "value_type": "decimal",
+            "width_hint": "normal"
+          }
+        ],
+        "rows": [
+          {
+            "row_id": "demo-month",
+            "cells": [
+              {
+                "column_id": "month",
+                "value_type": "string",
+                "value": "2025-01",
+                "formatted_value": "2025-01",
+                "status": "supported",
+                "citation_ids": []
+              },
+              {
+                "column_id": "amount",
+                "value_type": "decimal",
+                "value": "0",
+                "formatted_value": "0",
+                "status": "supported",
+                "citation_ids": []
+              }
+            ]
+          }
+        ],
+        "row_count": 1,
+        "preview_row_count": 1,
+        "overflow": "horizontal_scroll",
+        "wrap_cells": true,
+        "sticky_header": true
+      },
+      {
+        "binding": {
+          "claim_ids": [],
+          "data_view_ids": [],
+          "comparison_matrix_ids": [],
+          "calculation_ids": [],
+          "limitation_ids": [],
+          "evidence_ids": []
+        },
+        "citation_ids": [],
+        "visibility": "primary",
+        "block_id": "chart",
+        "kind": "chart",
+        "order": 2,
+        "label": "月度销售趋势",
+        "chart_type": "line",
+        "title": "月度销售趋势",
+        "unit": "CNY",
+        "categories": [
+          "2025-01"
+        ],
+        "series": [
+          {
+            "series_id": "amount",
+            "label": "销售总额",
+            "value_type": "decimal",
+            "values": [
+              "0"
+            ],
+            "data_view_id": "synthetic-data",
+            "evidence_ids": []
+          }
+        ],
+        "accessible_summary": "月度销售趋势，精确值见数据表。",
+        "accessible_table_block_id": "table"
+      }
+    ]
+  }
+}

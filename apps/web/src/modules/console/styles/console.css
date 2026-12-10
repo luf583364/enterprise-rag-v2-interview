@@ -1,0 +1,176 @@
+/* Console roles inherit the shared theme. Keep navigation geometry separate
+   from content styling; status colors retain their meaning in every theme. */
+.ai-console {
+  --console-sidebar-width: var(--workspace-sidebar-w, 300px);
+  --console-topbar-height: 60px;
+  --console-page-padding: var(--workspace-pad-x);
+  --console-section-gap: 16px;
+  --console-section-gap-lg: 20px;
+  --console-card-radius: var(--r-xl);
+  --console-card-shadow: none;
+  --console-card-shadow-soft: none;
+  --console-control-height: var(--control-height);
+
+  --console-primary: var(--c-brand);
+  --console-primary-ink: var(--c-brand-link);
+  --console-primary-soft: var(--c-brand-soft);
+  --console-primary-active: var(--c-brand-hover);
+  --console-success: var(--c-success);
+  --console-success-soft: var(--c-success-soft);
+  --console-warning: var(--c-warning);
+  --console-warning-soft: var(--c-warning-soft);
+  --console-danger: var(--c-danger);
+  --console-danger-soft: var(--c-danger-soft);
+  --console-info: var(--c-info);
+  --console-info-soft: var(--c-info-soft);
+  /* legacy alias: "purple" tone now resolves to the same soft blue-gray as
+     info — kept so MetricCard's existing tone="purple" call sites still work. */
+  --console-purple: var(--c-info);
+  --console-purple-soft: var(--c-info-soft);
+
+  --console-neutral: var(--c-text-sub);
+  --console-neutral-soft: var(--c-surface-2);
+
+  --console-text-primary: var(--c-text);
+  --console-text-secondary: var(--c-text-sub);
+  --console-text-muted: var(--c-text-muted);
+  --console-border: var(--c-border);
+  --console-border-strong: var(--c-border-strong);
+  --console-page-bg: var(--c-bg);
+  --console-card-bg: var(--c-surface);
+  --console-surface-subtle: var(--c-surface-2);
+
+  /* warm workspace rail — same family as the page canvas, one step lighter
+     than the content area so it reads as a distinct panel without going dark. */
+  --console-rail-bg: var(--c-surface-soft);
+  --console-rail-bg-active: var(--c-brand-soft);
+  --console-rail-text: var(--c-text-sub);
+  --console-rail-text-active: var(--c-brand-link);
+  --console-rail-text-muted: var(--c-text-muted);
+  --console-rail-group: var(--c-text-muted);
+  --console-rail-border: var(--c-border);
+
+  color: var(--console-text-primary);
+  background: transparent;
+  font-family: var(--font-sans);
+  font-size: var(--text-body);
+  line-height: var(--leading-ui);
+}
+
+.ai-console .content > * {
+  width: 100%;
+  max-width: var(--workspace-content-max, 1440px);
+  margin-right: auto;
+  margin-left: auto;
+}
+
+.ai-console .state-panel {
+  min-height: 320px;
+  border: var(--border-width) solid var(--console-border);
+  border-radius: var(--console-card-radius);
+  background: var(--console-card-bg);
+  box-shadow: var(--console-card-shadow-soft);
+}
+
+.ai-console .content .state-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  text-align: center;
+}
+
+.ai-console .content .state-panel > :is(p, span, strong, h2, h3) {
+  max-width: 72ch;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.ai-console .content .page-header .actions > :is(button, a) {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  height: var(--console-control-height);
+  min-height: var(--console-control-height);
+  white-space: nowrap;
+}
+
+.ai-console .content :is(.toolbar, .filters) > :is(input, select, button, .search),
+.ai-console .content :is(.toolbar, .filters) :is(.app-select__trigger, .date-picker__trigger) {
+  height: var(--console-control-height);
+  min-height: var(--console-control-height);
+}
+
+.ai-console .ghost,
+.ai-console .primary {
+  min-height: 34px;
+  border-radius: var(--r-md);
+  font-weight: var(--weight-semibold);
+}
+
+.ai-console .content .primary,
+.ai-console .content .primary-btn,
+.ai-console .content .primary-button {
+  color: var(--c-on-brand);
+}
+
+.ai-console .content .page-header {
+  padding-bottom: 18px;
+  border-bottom: var(--border-width) solid var(--console-border);
+  margin-bottom: 22px;
+}
+
+.ai-console .content .page-header h1 {
+  font-family: var(--font-display);
+  font-size: var(--text-title);
+  font-weight: var(--weight-semibold);
+}
+
+/* These management pages share one header-to-card rhythm. */
+.ai-console .content > :is(.user-page, .role-page, .model-page) {
+  row-gap: var(--console-section-gap);
+}
+
+.ai-console .content > :is(.user-page, .role-page, .model-page) > .page-header {
+  margin-bottom: 0;
+}
+
+.ai-console .content :is(.metric-value, .metrics strong) {
+  font-variant-numeric: tabular-nums;
+}
+
+.ai-console .content :is(.page-head h1, .page-header h1) {
+  font-size: var(--text-title);
+}
+
+.ai-console .content th {
+  font-size: var(--text-caption);
+}
+
+.ai-console .content td,
+.ai-console .content .actions .text-action {
+  font-size: var(--text-label);
+}
+
+.ai-console .content :is(.person small, .secondary small) {
+  font-size: var(--text-caption);
+}
+
+.ai-console .content .page-header .row {
+  flex-wrap: wrap;
+}
+
+.ai-console .content :is(button, a, select):focus-visible {
+  outline: var(--focus-outline);
+  outline-offset: 3px;
+}
+
+@media (min-width: 1680px) {
+  .ai-console {
+    --console-section-gap: 18px;
+    --console-section-gap-lg: 24px;
+  }
+}

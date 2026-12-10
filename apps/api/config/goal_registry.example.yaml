@@ -1,0 +1,77 @@
+# QR-07 语义目标注册表。只描述“用户要达成什么”，不描述如何执行。
+# 禁止写入工具名、SQL、物理表、客户名、连接器、模型或检索参数。
+schema_version: goal-registry.v1
+registry_version: 2026-09-17.1
+
+goals:
+  # 当前知识问答必须由受治理文档支撑。
+  - goal_type: knowledge.question_answer
+    domain: knowledge
+    allowed_evidence_kinds: [governed_document]
+    required_evidence_kinds: [governed_document]
+    blocking_slot_types: []
+
+  # 联网搜索只声明需要公开网页证据；搜索服务、目标地址和预算由授权后的 Execution 选择。
+  - goal_type: web.search
+    domain: knowledge
+    allowed_evidence_kinds: [public_web]
+    required_evidence_kinds: [public_web]
+    blocking_slot_types: []
+
+  # 临时会话附件必须通过独立的受治理证据类型进入五层主链；这里仅声明用户语义目标，不选择工具或知识库。
+  - goal_type: knowledge.attachment_full_text_analysis
+    domain: knowledge
+    allowed_evidence_kinds: [temporary_attachment]
+    required_evidence_kinds: [temporary_attachment]
+    blocking_slot_types: []
+
+  # 临时会话附件的具体条款、标题、页码、表格或主题问题；仅声明语义目标和附件证据，实际检索能力由 Execution 在精确 ScopeGrant 后选择。
+  - goal_type: knowledge.attachment_targeted_question
+    domain: knowledge
+    allowed_evidence_kinds: [temporary_attachment]
+    required_evidence_kinds: [temporary_attachment]
+    blocking_slot_types: []
+
+  # 订单、运单或牌号查询共享一个业务标识符语义槽；物理字段由后续受控绑定解析。
+  - goal_type: business.order.lookup
+    domain: business
+    allowed_evidence_kinds: [business_record, governed_document]
+    required_evidence_kinds: [business_record]
+    # 原文件来源 grant 必须使用文档证据；数据库来源仍必须使用业务记录，不能任意替代。
+    structured_file_evidence_kinds: [governed_document]
+    blocking_slot_types: [business_identifier]
+
+  # 正式/验证环境的描述性分析缺失时间范围时必须澄清；Smoke 默认值不进入新主链。
+  - goal_type: business.descriptive_analysis
+    domain: business
+    allowed_evidence_kinds: [aggregate_metric]
+    required_evidence_kinds: [aggregate_metric]
+    blocking_slot_types: [time_scope]
+
+  # 比较分析必须同时具备当前指标和可比较基线。
+  - goal_type: business.comparison
+    domain: business
+    allowed_evidence_kinds: [aggregate_metric, comparison_baseline]
+    required_evidence_kinds: [aggregate_metric, comparison_baseline]
+    blocking_slot_types: [time_scope, comparison_basis]
+
+  # 社交回复不读取业务数据，也不声明证据要求。
+  - goal_type: conversation.social_reply
+    domain: conversation
+    allowed_evidence_kinds: []
+    required_evidence_kinds: []
+    blocking_slot_types: []
+
+  # 历史回忆只消费顶层路由已选择的会话上下文，不创建第二套记忆读取。
+  - goal_type: conversation.history_recall
+    domain: conversation
+    allowed_evidence_kinds: [conversation_context]
+    required_evidence_kinds: [conversation_context]
+    blocking_slot_types: []
+
+  # 当前报表能力只交付已验证业务分析结果；证据属于其依赖的上游 Goal，本 Goal 不重新取证。
+  - goal_type: delivery.report_request
+    domain: business
+    allowed_evidence_kinds: []
+    required_evidence_kinds: []
+    blocking_slot_types: [report_scope]

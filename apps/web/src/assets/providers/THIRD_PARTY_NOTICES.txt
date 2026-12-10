@@ -1,0 +1,105 @@
+OpenClaw
+https://raw.githubusercontent.com/openclaw/openclaw/25d31d077bea4480f51f6dbfdde7c581c6d171f7/LICENSE
+
+MIT License
+
+Copyright (c) 2026 OpenClaw Foundation
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+
+CodexBar icon attribution
+https://raw.githubusercontent.com/steipete/CodexBar/215efbd39ad58acb4b0cd637c407d63e6183bc8d/LICENSE
+
+MIT License
+
+Copyright (c) 2026 Peter Steinberger
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+
+LobeHub Icons (deepseek, qwen, doubao, kimi, minimax, siliconcloud, gemini, openrouter, jina)
+https://github.com/lobehub/lobe-icons/tree/8a1b2821bb768c484fe8da20c5e1838b6bf551a9
+
+MIT License
+
+Copyright (c) 2023 LobeHub
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+Official brand asset refresh (verified 2026-10-22)
+Brand names and marks remain the property of their respective owners.
+Use is limited to identifying the matching integration, not endorsement.
+
+- glm.png: BigModel official favicon, referenced by https://www.bigmodel.cn/
+  https://www.bigmodel.cn/static/images/favicon.png
+  Replaces the previous locally drawn GLM substitute.
+- qwen.png: Qwen official site icon, referenced by https://qwen.ai/
+  https://img.alicdn.com/imgextra/i4/O1CN01OXv3EM1FN8t9W4P79_!!6000000000474-2-tps-80-80.png
+- doubao.png: Current Doubao official app icon, referenced by https://www.doubao.com/
+  https://lf-flow-web-cdn.doubao.com/obj/flow-doubao/favicon/new-doubao/192x192.png
+  This identifies Doubao, not a separately invented Ark logo.
+- jina.png: Jina AI official site icon, referenced by https://jina.ai/
+  https://jina.ai/icons/favicon-128x128.png
+- ollama.svg: Original black vector from the official Ollama repository.
+  https://github.com/ollama/ollama/blob/main/docs/ollama-logo.svg
+  https://github.com/ollama/ollama/blob/main/LICENSE (MIT)
+- openrouter.svg: Official Ink glyph, geometry and color unchanged.
+  https://openrouter.ai/brand
+  https://openrouter.ai/brand/logos/transparent/glyph/svg/glyph-ink.svg
+
+Existing DeepSeek, Kimi, MiniMax, SiliconFlow and Gemini shapes were compared
+with their first-party sites. Keep their existing local vectors and attribution;
+normalize only the surrounding presentation. OpenAI uses the existing white
+Blossom on a neutral dark tile, following https://openai.com/brand/.
+
+All icons are bundled locally. Rendering a model list does not contact any
+provider website. Uploaded logos continue to use the existing authorized URLs.
