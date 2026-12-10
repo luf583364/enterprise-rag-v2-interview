@@ -2,7 +2,7 @@ import seed from "virtual:showcase-seed";
 import { fixtureFor } from "../../../scripts/fixtures/theme-suite-api.mjs";
 import { fixture as services } from "../../../scripts/fixtures/data-services-catalog-sample.mjs";
 import { groups, jobs, analyses } from "../../../scripts/fixtures/report-center-sample.mjs";
-import { kb, at, knowledge, exampleCitation } from "./knowledge.js";
+import { kb, at, knowledge, exampleCitation, askKnowledge } from "./knowledge.js";
 import { conversation, availability } from "./conversations.js";
 import { rules, query, tradeSnapshot } from "./businessData.js";
 import sample from "./trade-sample.json";
@@ -567,28 +567,7 @@ export function installShowcaseApi() {
       }
     }
     const signal = init.signal ?? req?.signal;
-    const ask = async (message) => {
-      try {
-        const response = await native(new URL("/api/chat", import.meta.env.VITE_SHOWCASE_PYTHON_ORIGIN || location.origin), {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          credentials: "omit",
-          referrerPolicy: "no-referrer",
-          signal,
-          body: JSON.stringify({ message, kb_id: kb, stream: false }),
-        });
-        if (response.ok) {
-          const data = await response.json();
-          if (typeof data.answer === "string" && typeof data.request_id === "string" && Array.isArray(data.citations))
-            return data;
-        }
-        if (response.status === 422)
-          return Response.json({ detail: "请输入 1 至 16000 个字符的问题。" }, { status: 422 });
-      } catch (error) {
-        if (signal?.aborted) throw error;
-      }
-      return Response.json({ detail: "Python 检索服务暂时不可用，请稍后重试。" }, { status: 503 });
-    };
+    const ask = (message) => askKnowledge(message, signal);
     const result = await respond(url.pathname, method, input, url.searchParams, ask);
     return result instanceof Response ? result : Response.json(result);
   };

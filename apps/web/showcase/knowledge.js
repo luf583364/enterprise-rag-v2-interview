@@ -1,4 +1,5 @@
 import sample from "./trade-sample.json";
+import lexicalSource from "../../api/app/domain/retrieval/lexical.py?raw";
 import seed from "virtual:showcase-seed";
 export const kb = "demo-trade",
   at = sample.asOf + "T12:00:00Z";
@@ -34,6 +35,45 @@ const sources = sample.documents.flatMap((d) =>
 );
 export function exampleCitation(question) {
   return question && sources.find((item) => item.citation_id === question.docId + "-" + (question.paragraph + 1));
+}
+let worker;
+export async function askKnowledge(message, signal) {
+  if (typeof message !== "string" || !message.trim() || message.length > 16000)
+    return Response.json({ detail: "请输入 1 至 16000 个字符的问题。" }, { status: 422 });
+  signal?.throwIfAborted();
+  const { port1, port2 } = new MessageChannel();
+  let timeout;
+  let onAbort;
+  try {
+    worker ??= new Worker(`/assets/pyodide-${import.meta.env.VITE_PYODIDE_VERSION}/knowledge-worker.js`);
+    const scores = await new Promise((resolve, reject) => {
+      timeout = setTimeout(reject, 80000);
+      onAbort = () => reject(signal.reason);
+      signal?.addEventListener("abort", onAbort, { once: true });
+      port1.onmessage = ({ data }) => data.scores ? resolve(data.scores) : reject();
+      worker.postMessage({ lexicalSource, passages: sources.map((s) => s.preview_text), message }, [port2]);
+    });
+    const citations = sources.map((item, i) => ({ ...item, score: scores[i] }))
+      .filter((item) => item.score > 0)
+      .sort((a, b) => b.score - a.score || a.citation_id.localeCompare(b.citation_id))
+      .slice(0, 3);
+    return {
+      request_id: crypto.randomUUID(),
+      answer: citations.length
+        ? "根据知识库证据：\n" + citations.map((c) => "- " + c.preview_text).join("\n")
+        : "未在知识库中找到相关信息。",
+      citations,
+    };
+  } catch {
+    signal?.throwIfAborted();
+    worker?.terminate();
+    worker = undefined;
+    return Response.json({ detail: "浏览器未能加载检索组件，请重试。" }, { status: 503 });
+  } finally {
+    clearTimeout(timeout);
+    if (onAbort) signal?.removeEventListener("abort", onAbort);
+    port1.close();
+  }
 }
 const index = {
   schema_version: "knowledge-retrieval-preview-index.v1",

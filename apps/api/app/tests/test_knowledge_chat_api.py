@@ -74,14 +74,3 @@ def test_stream_and_json_share_the_answer_and_citations(client, message):
 ])
 def test_only_valid_questions_for_the_public_kb_are_accepted(client, payload, status):
     assert client.post("/api/chat", json=payload).status_code == status
-
-
-def test_browser_preflight_for_the_showcase_origin(client):
-    origin = "https://trade-desk-rag-lab-261210.shuker001.chatgpt.site"
-    headers = {"Origin": origin, "Access-Control-Request-Method": "POST",
-               "Access-Control-Request-Headers": "content-type"}
-    allowed = client.options("/api/chat", headers=headers)
-    assert allowed.headers["access-control-allow-origin"] == origin
-    assert "access-control-allow-credentials" not in allowed.headers
-    other = client.options("/api/chat", headers={**headers, "Origin": "https://example.invalid"})
-    assert "access-control-allow-origin" not in other.headers

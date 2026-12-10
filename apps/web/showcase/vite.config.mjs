@@ -23,15 +23,12 @@ const seed = {
 const sha = (file) => createHash("sha256").update(read(file)).digest("hex");
 seed.sampleHash = sha("./trade-sample.json");
 seed.tradeRuleHash = sha("./businessData.js");
-const pythonOrigin = process.env.SHOWCASE_PYTHON_ORIGIN || "";
-if (pythonOrigin && !/^https:\/\/[a-z0-9-]+\.(?:onrender\.com|hf\.space)$/.test(pythonOrigin))
-  throw new Error("Expected an HTTPS origin for the hosted Python API");
 const policy =
-  `default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src ${pythonOrigin || "'self'"}; frame-src 'self' blob:; worker-src 'self' blob:; base-uri 'none'; form-action 'none'`;
+  "default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; frame-src 'self' blob:; worker-src 'self' blob:; base-uri 'none'; form-action 'none'";
 export default defineConfig(({ command }) => ({
   root: local("../"),
   envDir: false,
-  server: { host: "127.0.0.1", proxy: { "^/api/chat$": "http://127.0.0.1:8000" } },
+  server: { host: "127.0.0.1" },
   resolve: {
     alias: {
       "@/modules/console/api/mock/observability": "virtual:unused-console-fixtures",
@@ -40,7 +37,7 @@ export default defineConfig(({ command }) => ({
     },
   },
   define: {
-    "import.meta.env.VITE_SHOWCASE_PYTHON_ORIGIN": JSON.stringify(pythonOrigin),
+    "import.meta.env.VITE_PYODIDE_VERSION": JSON.stringify(JSON.parse(read("../node_modules/pyodide/package.json")).version),
     "import.meta.env.VITE_SHOWCASE_VISITOR": JSON.stringify("visitor"),
     "import.meta.env.VITE_SHOWCASE_PASSPHRASE": JSON.stringify("TradeDemo26"),
     "import.meta.env.VITE_SHOWCASE_BUSINESS_DAY": JSON.stringify("2025-12-22"),

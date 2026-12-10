@@ -32,7 +32,6 @@ const server = target
       preview: { host: "127.0.0.1", port: 0 },
     });
 const origin = target ?? "http://127.0.0.1:" + server.httpServer.address().port;
-const pythonChat = new URL("/api/chat", process.env.SHOWCASE_PYTHON_ORIGIN || origin).href;
 let browser;
 try {
   browser = await chromium.launch({
@@ -54,12 +53,13 @@ try {
   page.on("console", (m) => {
     if (m.text().startsWith("[showcase]")) missing.add(m.text());
   });
-  page.on("request", (req) => {
+  const pythonAssets = new Set();
+  page.context().on("request", (req) => {
     const u = new URL(req.url());
-    if (u.href === pythonChat && ["POST", "OPTIONS"].includes(req.method())) return;
+    if (u.origin === origin && u.pathname.includes("/assets/pyodide-")) pythonAssets.add(u.pathname.split("/").pop());
     if (
       ["http:", "https:"].includes(u.protocol) &&
-      (u.origin !== origin || u.pathname.startsWith("/api/"))
+      (u.origin !== origin || u.pathname.startsWith("/api/") || !["GET", "HEAD"].includes(req.method()))
     )
       unexpected.push(u.origin + u.pathname);
   });
@@ -100,22 +100,15 @@ try {
   await page.locator("#trade-evidence").waitFor();
   await page.goto(origin + "/dialogue?new=1");
   const question = page.getByLabel("输入对话问题", { exact: true });
-  const fromPython = (query) => page.waitForResponse((res) =>
-    res.url() === pythonChat && res.request().method() === "POST" && res.request().postDataJSON()?.message === query,
-    { timeout: 120_000 });
-  const chatResult = fromPython("预计到港日期");
+  assert.equal(pythonAssets.size, 0, "The Python runtime should load only on the first question");
   await question.fill("预计到港日期");
   await question.press("Enter");
-  const chatResponse = await chatResult;
-  assert.equal(chatResponse.status(), 200);
-  const answer = await chatResponse.json();
-  assert.equal(answer.citations[0].file_id, "KB-02");
-  assert.equal(answer.citations[0].source_span, "第 1 段");
   await page
     .getByText(/运输延误超过两个工作日/)
     .filter({ visible: true })
     .first()
-    .waitFor();
+    .waitFor({ timeout: 80000 });
+  assert.ok(pythonAssets.has("pyodide.asm.wasm"));
   for (const path of ["/sales-bi", "/logistics-bi"]) {
     await page.goto(origin + path);
     await page.getByRole("button", { name: "查询数据", exact: true }).click();
@@ -143,32 +136,28 @@ try {
     .first()
     .click();
   await page.getByRole("button", { name: "试检索", exact: true }).click();
-  const previewResult = fromPython("缺少规格单");
   await page.getByLabel("测试问题").fill("缺少规格单");
   await page.locator("dialog form").evaluate((f) => f.requestSubmit());
-  const previewResponse = await previewResult;
-  assert.equal(previewResponse.status(), 200);
-  assert.equal((await previewResponse.json()).citations[0].file_id, "KB-01");
   await page.locator("dialog").getByText("第 2 段", { exact: true }).first().waitFor();
   await page
     .locator("dialog")
     .getByText(/商业发票/)
     .first()
     .waitFor();
-  const tryPreview = () => page.evaluate(async () => {
+  const tryPreview = (query) => page.evaluate(async (query) => {
     const res = await fetch("/api/knowledge-bases/demo-trade/retrieval-preview", {
       method: "POST", headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ query: "quasarxylophone", expected_release_id: "demo-trade-v1" }),
+      body: JSON.stringify({ query, expected_release_id: "demo-trade-v1" }),
     });
     return { status: res.status, data: await res.json() };
-  });
-  const noHits = await tryPreview();
+  }, query);
+  const matched = await tryPreview("预计到港日期");
+  assert.equal(matched.data.hits[0].file_id, "KB-02");
+  assert.equal(matched.data.hits[0].source_span, "第 1 段");
+  assert.match(matched.data.hits[0].preview_text, /预计到港日期/);
+  const noHits = await tryPreview("quasarxylophone");
   assert.equal(noHits.status, 200);
   assert.deepEqual(noHits.data.hits, []);
-  await page.route(pythonChat, (route) => route.abort("failed"));
-  const failed = await tryPreview();
-  assert.equal(failed.status, 503);
-  await page.unroute(pythonChat);
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto(origin + "/foreign-trade");
   await page.getByRole("heading", { name: "外贸数据库" }).waitFor();
@@ -187,7 +176,7 @@ try {
   assert.deepEqual([...missing], []);
   assert.deepEqual(unexpected, []);
   console.log(
-    `PASS ${routes.size + 1} native routes, read-only guard, Python chat and retrieval preview, sales, logistics, trade, mobile, no unexpected API requests`,
+    `PASS ${routes.size + 1} native routes, read-only guard, browser Python and citations, sales, logistics, trade, mobile, zero API requests`,
   );
 } finally {
   await browser?.close();
