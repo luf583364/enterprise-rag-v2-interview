@@ -2,7 +2,33 @@
 
 **[打开在线演示](https://trade-desk-rag-lab-261210.shuker001.chatgpt.site/login?v=51356f1a)**。访客身份已预填，点击「进入工作台」。左上角可以展开侧栏，选择「企业知识库」「销售数据库」「物流数据库」或「外贸数据库」。
 
-仓库提供原系统的 Vue 工作台、共享 TypeScript 类型、浏览器内的合成数据接口，以及从原项目抽取的 Python 检索与路由模块。在线演示沿用原系统的页面和导航。源码版使用通用品牌图标，生产 FastAPI 服务及企业数据库保留在私有仓库。
+仓库提供原系统的 Vue 工作台、共享 TypeScript 类型，以及可独立运行的 Python/FastAPI 知识库问答。线上工作台和本地 Python 服务共用同一份合成知识库。面试官可以直接从 [FastAPI 提问入口](apps/api/app/main.py) 读起。
+
+## 运行 Python 后端
+
+在仓库根目录，使用 Python 3.11 或更高版本运行以下命令。服务在本机读取 4 份合成文档的 12 个段落，问答过程无需数据库、模型或 API Key。
+
+```sh
+python -m pip install -r requirements.txt
+python -m uvicorn app.main:app --app-dir apps/api --host 127.0.0.1 --port 8000
+```
+
+打开 `http://127.0.0.1:8000/docs`，展开 `POST /api/chat`，点击 **Try it out** 并提交以下 JSON。
+
+```json
+{"message": "运输延误怎么处理？", "stream": false}
+```
+
+返回的 `answer` 会摘录处理时限和预计到港日期的登记要求。第一条引用的 `file_id` 为 `KB-02`，`source_span` 为“第 1 段”，`preview_text` 可与[合成原文](apps/web/showcase/trade-sample.json)核对。改为 `"stream": true`，相同答案和引用会以 `start → answer_delta → citations → done` 事件返回。没有匹配段落时，接口返回未命中提示与空引用。
+
+| 从一条提问看后端 | 实际执行的代码 |
+| --- | --- |
+| 接收与限定范围 | [FastAPI 路由](apps/api/app/main.py) 校验提问长度和字段，只接受服务端开放的 `demo-trade` 知识库。公开版只处理单轮文档问题。 |
+| 检索 | [问答装配](apps/api/app/application/knowledge_chat.py) 将合成段落装入内存。[原检索规划器](apps/api/app/domain/retrieval/planner.py) 按知识库和启用状态选段，[原内存存储](apps/api/app/infrastructure/vector/memory_store.py) 调用 [BM25 词项评分](apps/api/app/domain/retrieval/lexical.py)。 |
+| 生成答案 | 规划器把命中的文本和来源放入 [EvidencePack](apps/api/app/domain/retrieval/evidence.py)。有证据时组装[受证据约束的提示](apps/api/app/domain/generation/grounded_prompt.py)；实际执行的[原抽取式生成器](apps/api/app/domain/generation/generator.py)直接读取证据段落，最多返回三段。 |
+| 返回与验证 | [文档引用映射](apps/api/app/domain/evidence/citation_mapper.py) 将同一组证据转换为引用编号、文件、段落和预览，编号仅在本次答案内有效。[HTTP 回归测试](apps/api/app/tests/test_knowledge_chat_api.py) 逐段核对回答和引用，并比较 JSON 与 SSE。 |
+
+检索规划器、BM25、证据结构和抽取式生成器来自原项目。为便于独立复现，公开版单独装配了 HTTP 入口和内存索引，引用映射与流式事件保留文档问答分支。生产的身份系统、企业数据连接、发布索引和外部模型配置保留在私有仓库。
 
 ## 可以体验什么
 
@@ -21,7 +47,7 @@
 | Python 如何约束路由输入、登记目标类型和追溯证据？ | [请求合同](apps/api/app/domain/query_routing/query_envelope.py) · [目标注册表](apps/api/app/domain/query_routing/goal_registry.py) · [知识库证据溯源](apps/api/app/domain/knowledge_base/evidence_lineage.py) |
 | 如何复现样本、检查交付？ | [合成数据生成器](scripts/showcase/generate_trade_demo.py) · [Python 测试](apps/api/app/tests) · [浏览器验收](scripts/showcase/verify-trade-demo.mjs) |
 
-生产系统以 Python/FastAPI 处理真实请求。公开版在 Vue 启动前安装[只读演示接口](apps/web/showcase/showcaseApi.js)，原页面继续经过已有的路由、状态管理和接口客户端。Python 目录可独立阅读和测试，浏览器对话不运行生产后端。
+线上工作台使用[浏览器内的只读演示接口](apps/web/showcase/showcaseApi.js)。上面的本地启动命令和 HTTP 测试直接调用 Python 后端。
 
 ## 本地运行
 
