@@ -24,8 +24,8 @@ const sha = (file) => createHash("sha256").update(read(file)).digest("hex");
 seed.sampleHash = sha("./trade-sample.json");
 seed.tradeRuleHash = sha("./businessData.js");
 const pythonOrigin = process.env.SHOWCASE_PYTHON_ORIGIN || "";
-if (pythonOrigin && !/^https:\/\/[a-z0-9-]+\.hf\.space$/.test(pythonOrigin))
-  throw new Error("Expected a Hugging Face Space HTTPS origin");
+if (pythonOrigin && !/^https:\/\/[a-z0-9-]+\.(?:onrender\.com|hf\.space)$/.test(pythonOrigin))
+  throw new Error("Expected an HTTPS origin for the hosted Python API");
 const policy =
   `default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src ${pythonOrigin || "'self'"}; frame-src 'self' blob:; worker-src 'self' blob:; base-uri 'none'; form-action 'none'`;
 export default defineConfig(({ command }) => ({
